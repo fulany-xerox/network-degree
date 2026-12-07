@@ -1,0 +1,50 @@
+
+ifconfig est utlilise pour configurer les interfaces réseaux.
+Description:
+ifconfig: permet de configurer les iterfaces reseau presentes dans le noyau . On peut 
+les configurer lors du demarrage quand c'est necessaire.On les utilise generalement pour le debogge ou pour d'éventuel reglage;
+Si aucun argument n'est donne ifconfig affiche l'etat des interfaces actives. Si 
+seulle parametre interface est donné,il affiche seulement l'etat de l'interface correspondante.
+si -a est donné,il affiche l'etat de toutes les interfaces , meme celle qui sont inactives .
+le ifconfig -a affiche touts la liste des interfaces presentes dans la machine
+alors que le ifconfig affiche seulement le eth0
+ifcnfig ethX affiche les informations spécifiques à ethX
+configurer une carte réseau c'est lui donner une adresse ou changer son etat(actif/inactif)
+mode affichage ifconfig affiche les interfaces qui sont configuré est activé 
+               ifconfig -a affiche tout
+ip address show 
+ip addr show dev  eth0
+sudo ifconfig eth0 down desative  l'interface eth0 
+sudo ifconfig eth0  down desative  l'interface eth0
+sudo apt install net-tools 
+Pour ubuntu et kali la configuration se fait par:sudo ip addr add 192.168.0.1/24 dev enp0s3
+Pour kali on fait sudo ip addr add 192.168.0.1/24 dev eth0
+Avec userver on fait: sudo ifconfig eth0 192.168.0.3/24 up
+ACTION 3
+1)
+A)Le fichier /etc/network/interfaces permet la configuration persistante des
+ interfaces reseaux.
+B)Auto indique que les interfaces réseaux doivent automatiquement activées au demarage du systeme;
+lo et eth0 doivent etre activées lorsque le systeme démarre.
+C)Les roles de:
+iface:La directive iface est utilisee pour definir les parametres de 
+configurations des interfaces reseau;
+static:permett la configuration d'une interface avec une adresse IP  statique;
+dhcp:il permet à une interface reseau d'obtenir automatiquement ses parametres de configuration ;
+static:address,netmask,getway,dns-nameservers.
+E)AUTO ETH1 signifie que l'interface eth1 doit etre automatiquement activée au demarragre du systeme.
+iface eth0 inet static:Interface ethernet avec adresse IP statique
+address c'est l'adresse IP assigné à l'interface 
+netmask le masque de sous réseau 
+2)
+a.ifconfig eth1 up: Operation non permise
+b.ifconfig eth1 down: Operation non permise
+c.ifup eth1 Operation non permise
+4)
+ifup et ifdown sont des commandes utilisées pour configurer des interfaces reseau basée dans le fichier 
+/etc/network/interfaces
+ifup active une interfance reseau en utilisant les parametres definis dans
+ le fichier de configuration (/etc/network/interfaces)
+Cela configure l'interface pour qu'elle utilise la communication 
+ifdown: desactive une interface reseau,en la rendant ainsi inactive.
+Elle arrete toute communication reseau via cette interface 

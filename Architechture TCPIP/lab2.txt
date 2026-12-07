@@ -1,0 +1,109 @@
+Que fait tcpdump?
+tcpdump est un utilitaire en ligne de commande qui permet de capturer et d'analyser le trafic réseau qui transite par une interface réseau. C'est un outil puissant et couramment utilisé pour le diagnostic réseau, l'analyse des paquets et la sécurité informatique.
+
+Voici ce que fait tcpdump en détail :
+
+Capture des paquets : tcpdump capture les paquets qui circulent sur une interface réseau (comme Ethernet, Wi-Fi, etc.). Il peut capturer différents types de paquets, comme ceux de protocoles IP, TCP, UDP, ARP, ICMP, etc.
+
+Filtrage de paquets : tcpdump permet de filtrer les paquets en fonction de divers critères, comme une adresse IP spécifique, un port, un protocole, etc. Cela permet de ne capturer que les paquets qui vous intéressent.
+
+Analyse des paquets : Il affiche les paquets capturés dans un format lisible par l'utilisateur. Vous pouvez voir des informations comme les adresses source et destination, les ports utilisés, le type de protocole, et les données de la charge utile (payload) si nécessaire.
+
+Sauvegarde des captures : Vous pouvez enregistrer les paquets capturés dans un fichier (généralement avec l'extension .pcap) pour les analyser ultérieurement avec tcpdump ou d'autres outils comme Wireshark.
+
+
+Listez les interfaces sur lesquelles on peut capturer les paquet sont:
+1. eth0
+2. eth1
+3. usbmon
+4. any
+5. lo
+MONTRONS QU'UN PING GENERE DEUX PAQUETS ICMP
+Un ping genere deux paquets icpmp :
+1 paquet de ECHO request est envoyé pour soliciter une reponse du destinataire
+1 paquet de ECHO replay est renvoyé pour repondre à la machine sollicitant 
+2)Qu'est-ce qui differencie deux paires de paquets appartenant 2 pings differents
+C'est le id 
+ACTION 2
+Donnons les commandes permettant de capturer 
+a) seulement les paquets du protocole ARP
+  sudo tcpdump -i eth1 arp
+b)Tous les paquets sauf le port 22
+  sudo tcpdump -i eth1 not port 22
+c)Tous les paquets qui sont destinés à www.ugb.sn sur le port 80 ou sur le port 22 
+lorsque le réseau source n’est pas 192.168.0.0/16
+  sudo tcpdump  -nvi eth1 '((dst host www.ugb.sn and (dst port 80 or dst port 22)) and not src net 192.168.0.0/16)' 
+d)Capturez les paquets du protocole ICMP 
+sudo tcpdump -i eth1 icmp
+e)Tous les paquets destinés à la machines 192.168.0.1 et qui sont destinés à des 
+numéros de port entre 1 et 300
+  sudo tcpdump -i eth1 'dst host 192.168.0.1 and dst portrange 1-300'
+f)Les paquets dont la taille est supérieure à 300octets
+  sudo tcpdump -i eth1 'greater 300'
+Les paquets dont la taille est inferieure à 300octets
+  sudo tcpdump -i eth1 'less 300'
+g). Les paquets utilisant le protocole TCP
+  sudo tcpdump -i eth1 tcp
+5)
+-nvi signifie:
+-n : Cette option désactive la résolution des noms d'hôtes et des ports. Par défaut, tcpdump tente
+ de résoudre les adresses IP en noms d'hôtes et les numéros de ports en noms de services
+ (comme http pour le port 80).
+ L'option -n permet d'afficher directement les adresses IP et les numéros de port sans effectuer
+ cette résolution, ce qui rend la capture plus rapide.
+
+-v : Cette option active un mode "verbose", ce qui signifie que des informations plus détaillées 
+sont affichées pour chaque paquet capturé. Cela inclut des détails sur les options IP et d'autres 
+métadonnées du paquet.
+
+-i eth1 : Cette option spécifie l'interface réseau sur laquelle tcpdump doit écouter et capturer 
+les paquets. Dans cet exemple, l'interface eth1 est utilisée (vous pouvez la remplacer par 
+l'interface que vous souhaitez surveiller, comme wlan0 pour le Wi-Fi).
+-X : Cette option affiche les paquets en hexadécimal et en ASCII. Cela signifie que vous verrez 
+à la fois la représentation brute des données du paquet (en hexadécimal) et leur équivalent 
+lisible en ASCII (si les données contiennent des caractères lisibles)
+-e : Affiche des informations supplémentaires au niveau de la couche liaison de données, comme les
+adresses MAC source et destination, les types de trames Ethernet, etc. Cela permet d'obtenir des 
+détails sur les en-têtes de trame au niveau Ethernet, ce qui est particulièrement utile pour 
+diagnostiquer des problèmes réseau au niveau des commutateurs ou des routeurs
+
+6)
+Pour sauvegarder les paquets capturés au format cap , on utilise les options -w et -r
+Ex: sudo tcpdump -s 0 -i th0 -w filecapture.cap 
+    sudo -r filecapture.cap pour lire la sauvegarde.
+7)
+a)Montrons que ping genere deux paquets ICMP.
+On crée un réseau LAN et on fait ping sur le serveur et tcpdump sur le client.
+on capte deux ICMP : request(par le serveur) et reply(le client) 
+b)Qu'est-ce qui differencie deux paires de paquets appartenant à deux ping differents?
+Entre deux ping distincts plusieurs choses les differwencies:
+a)L'identifiant ICMP :lors d'un ping l'id ICMP est unique pour tous les paquets capturés (request et
+reply) et different etre 2 ping distincts
+b)Le numero de sequence 
+c)Horotodotage ....
+ACTION 2.2
+tcpdump -nvi eth1 host 192.168.0.1 permet de capter seulement les paquets envoyé par le host.
+tcpdump -nvi eth1 '(src 10.0.0.1) or (dst 10.0.0.1)' capte les paquets qui sortent de cette @ et destinés a cette @ et a eth1
+DONNER LES COMMANDES QUI PERMETTENT DE CAPTURER :
+a)Seulement les paquets du protocol ARP
+sudo tcpdump -nvi eth1 arp
+b) Tous les paquets sauf du port 22
+sudo tcpdump -nvi eth1 not port 22
+c)Tous les paquets qui sont destinés a www.ugb.sn sur le port 80 ou le port 22 lorsque le réseau source n'est pas 192.168.0.0/16
+tcpdump -nvi eth1 '((dst host www.ugb.sn and (dst post 80 or dst port 22)) and not src  net 192.168.0.0/24)'
+d)Capturer les paquets du protocol ICMP
+sudo tcpdump -nvi eth1 icmp
+e)Tous les paquets destinés à la machine 192.168.0.1 et  qui sont destinés à des numéro de port entre 1 et 300
+sudo tcpdump -nvi eth1 '((dst host 192.168.0.1 and portrange(1-300)))'
+f) Les paquets dont la taille est superieure a 300octets
+sudo tcpdump -nvi eth1 greater 300
+g)Les paquets utilisant le protocole TCP
+sudo tcpdump -nvi eth1 tcp
+ACTION 3 : Wireshark : installation et lancement
+==============================SERVICE RÉSEAUX =============================
+sudo chmod a-w /srv/ftp/ permet d'enlever le droit d'écriture sur ftp
+pwd repertoire racine
+get fichier.txt permet de telecharger le document sur la machine server
+!pwd
+configurer ftp ssl avec une cle asymetryque
+=============================ADMINSTRTION SYSTEME==========================

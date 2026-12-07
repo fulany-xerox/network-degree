@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/assets">
+        <file>globe.png</file>
+        <file>fleche.png</file>
+        <file>maison_rouge.png</file>
+        <file>maison_jaune_gauche.png</file>
+        <file>maison_jaune_droite.png</file>
+    </qresource>
+</RCC> 
