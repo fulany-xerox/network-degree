@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bibliotheque.controller.MainController">
+    <top>
+        <MenuBar>
+            <Menu mnemonicParsing="false" text="Gestion des Utilisateurs">
+                <MenuItem mnemonicParsing="false" onAction="#afficherGestionUtilisateurs" text="Gérer les utilisateurs" />
+            </Menu>
+            <Menu mnemonicParsing="false" text="Gestion des Livres">
+                <MenuItem mnemonicParsing="false" onAction="#afficherGestionLivres" text="Gérer les livres" />
+            </Menu>
+            <Menu mnemonicParsing="false" text="Gestion des Emprunts">
+                <MenuItem mnemonicParsing="false" onAction="#afficherGestionEmprunts" text="Gérer les emprunts" />
+            </Menu>
+            <Menu mnemonicParsing="false" text="Statistiques">
+                <MenuItem mnemonicParsing="false" onAction="#afficherStatistiques" text="Statistiques et Rapports" />
+            </Menu>
+            <Menu mnemonicParsing="false" text="Réservations">
+                <MenuItem mnemonicParsing="false" onAction="#afficherReservations" text="Gérer les réservations" />
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <VBox fx:id="contentArea" spacing="10" style="-fx-padding: 10;">
+            <Label text="Bienvenue dans le Système de Gestion de Bibliothèque Universitaire" 
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+            <Label text="Utilisez le menu pour accéder aux différents modules." />
+        </VBox>
+    </center>
+</BorderPane>
+

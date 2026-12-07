@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bibliotheque.controller.StatistiquesController"
+      spacing="15" style="-fx-padding: 15;">
+    
+    <HBox spacing="10">
+        <Label text="Statistiques et Rapports" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Actualiser" onAction="#actualiserStatistiques" />
+        <Button text="Exporter CSV" onAction="#exporterCSV" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+    </HBox>
+    
+
+    <VBox spacing="10">
+        <Label text="Statistiques Globales" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        <GridPane hgap="20" vgap="10" style="-fx-padding: 10; -fx-background-color: #f0f0f0; -fx-background-radius: 5;">
+            <Label text="Total de livres:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Label fx:id="labelTotalLivres" text="0" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            
+            <Label text="Total d'utilisateurs:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <Label fx:id="labelTotalUtilisateurs" text="0" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            
+            <Label text="Total d'emprunts:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <Label fx:id="labelTotalEmprunts" text="0" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            
+            <Label text="Emprunts actifs:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <Label fx:id="labelEmpruntsActifs" text="0" style="-fx-font-weight: bold;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+            
+            <Label text="Emprunts en retard:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Label fx:id="labelEmpruntsRetard" text="0" style="-fx-font-weight: bold; -fx-text-fill: red;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            
+            <Label text="Livres disponibles:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <Label fx:id="labelLivresDisponibles" text="0" style="-fx-font-weight: bold;" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+        </GridPane>
+    </VBox>
+    
+
+    <VBox spacing="10">
+        <Label text="Graphique : Top 5 des Livres les Plus Empruntés" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        <BarChart fx:id="graphiqueEmprunts" prefHeight="250">
+            <xAxis>
+                <CategoryAxis label="Livres" />
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Nombre d'emprunts" />
+            </yAxis>
+        </BarChart>
+    </VBox>
+    
+
+    <HBox spacing="15" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="5" prefWidth="400" HBox.hgrow="ALWAYS">
+            <Label text="Livres les Plus Empruntés" style="-fx-font-weight: bold;" />
+            <TableView fx:id="tableauLivresPlusEmpruntes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colonneTitreLivre" text="Titre" prefWidth="200" />
+                    <TableColumn fx:id="colonneAuteurLivre" text="Auteur" prefWidth="150" />
+                    <TableColumn fx:id="colonneNbEmprunts" text="Emprunts" prefWidth="80" />
+                </columns>
+            </TableView>
+        </VBox>
+        
+
+        <VBox spacing="5" prefWidth="350" HBox.hgrow="ALWAYS">
+            <Label text="Utilisateurs les Plus Actifs" style="-fx-font-weight: bold;" />
+            <TableView fx:id="tableauUtilisateursActifs" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colonneNomUtilisateur" text="Nom" prefWidth="150" />
+                    <TableColumn fx:id="colonneMatriculeUtilisateur" text="Matricule" prefWidth="100" />
+                    <TableColumn fx:id="colonneTypeUtilisateur" text="Type" prefWidth="80" />
+                    <TableColumn fx:id="colonneNbEmpruntsUtilisateur" text="Emprunts" prefWidth="70" />
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+    
+
+    <VBox spacing="5" VBox.vgrow="ALWAYS">
+        <Label text="Emprunts en Retard" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;" />
+        <TableView fx:id="tableauEmpruntsRetard" prefHeight="200">
+            <columns>
+                <TableColumn fx:id="colonneNomRetard" text="Utilisateur" prefWidth="250" />
+                <TableColumn fx:id="colonneTitreRetard" text="Livre" prefWidth="300" />
+                <TableColumn fx:id="colonneDateRetourPrevueRetard" text="Date Retour Prévue" prefWidth="150" />
+                <TableColumn fx:id="colonneJoursRetard" text="Jours de Retard" prefWidth="120" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
+

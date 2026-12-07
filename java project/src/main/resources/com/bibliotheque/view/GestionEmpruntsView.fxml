@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bibliotheque.controller.GestionEmpruntsController"
+      spacing="10" style="-fx-padding: 15;">
+    
+    <Label text="Gestion des Emprunts" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    
+    <VBox spacing="10" style="-fx-pref-width: 400;">
+        <Label text="Nouvel emprunt" style="-fx-font-weight: bold;" />
+        
+        <GridPane hgap="10" vgap="10">
+            <Label text="Utilisateur:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="champUtilisateur" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300" />
+            
+            <Label text="Livre:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="champLivre" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300" />
+        </GridPane>
+        
+        <Label fx:id="labelInfoUtilisateur" style="-fx-font-style: italic;" />
+        
+        <HBox spacing="10">
+            <Button text="Enregistrer emprunt" onAction="#enregistrerEmprunt" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+            <Button text="Enregistrer retour" onAction="#enregistrerRetour" style="-fx-background-color: #FF9800; -fx-text-fill: white;" />
+        </HBox>
+    </VBox>
+    
+    <TabPane VBox.vgrow="ALWAYS">
+        <Tab fx:id="tabEmpruntsActifs" text="Emprunts Actifs">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <HBox spacing="10">
+                    <Button text="Actualiser" onAction="#actualiserEmpruntsActifs" />
+                </HBox>
+                <TableView fx:id="tableauEmpruntsActifs" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colonneIdActif" text="ID" prefWidth="50" />
+                        <TableColumn fx:id="colonneUtilisateurActif" text="Utilisateur" prefWidth="200" />
+                        <TableColumn fx:id="colonneLivreActif" text="Livre" prefWidth="250" />
+                        <TableColumn fx:id="colonneDateEmprunt" text="Date Emprunt" prefWidth="120" />
+                        <TableColumn fx:id="colonneDateRetourPrevue" text="Date Retour Prévue" prefWidth="140" />
+                        <TableColumn fx:id="colonneStatut" text="Statut" prefWidth="100" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <Tab fx:id="tabHistorique" text="Historique">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <HBox spacing="10">
+                    <Button text="Actualiser" onAction="#actualiserHistorique" />
+                </HBox>
+                <TableView fx:id="tableauHistorique" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colonneIdHist" text="ID" prefWidth="50" />
+                        <TableColumn fx:id="colonneUtilisateurHist" text="Utilisateur" prefWidth="150" />
+                        <TableColumn fx:id="colonneLivreHist" text="Livre" prefWidth="200" />
+                        <TableColumn fx:id="colonneDateEmpruntHist" text="Date Emprunt" prefWidth="120" />
+                        <TableColumn fx:id="colonneDateRetourPrevueHist" text="Date Retour Prévue" prefWidth="140" />
+                        <TableColumn fx:id="colonneDateRetourEffective" text="Date Retour Effective" prefWidth="150" />
+                        <TableColumn fx:id="colonnePenalite" text="Pénalité" prefWidth="100" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
+

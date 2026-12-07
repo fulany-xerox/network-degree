@@ -1,0 +1,34 @@
+=== STATISTIQUES GLOBALES ===
+Total Livres,9
+Total Utilisateurs,9
+Total Emprunts,7
+Emprunts Actifs,1
+Emprunts en Retard,0
+Livres Disponibles,21
+
+=== LIVRES LES PLUS EMPRUNTÉS ===
+Titre,Auteur,Nombre d'emprunts
+Introduction à Java,John Doe,2
+Base de données MySQL,Bob Wilson,2
+JavaFX en action,Alice Brown,1
+Administrez vos bases de données avec MySQL,Gribaumont,1
+Une si longue lettre,Mariama BA,1
+Programmation Orientée Objet,Jane Smith,0
+Finance public de l'UEMOA,Abdourahman Dioukhané,0
+Droit Administratif,Demba SY,0
+Les fondamentaux du management de projet,Muller, Jean-Louis G,0
+
+=== UTILISATEURS LES PLUS ACTIFS ===
+Nom,Prénom,Matricule,Type,Nombre d'emprunts
+ANNE,Mariama,8946,etudiant,5
+Samba,DIOP,2637,enseignant,1
+ka,Abdourahmane,1212,etudiant,1
+NDIAYE,Ndeye Yacine,1108,etudiant,0
+LY,Abdoulaye,3546,enseignant,0
+LO,Serigne Fallou,7845,etudiant,0
+CAMARA,Boubacar,1125,etudiant,0
+SOW,Moussa,4673,enseignant,0
+THIAM,MASSECK,36674,etudiant,0
+
+=== EMPRUNTS EN RETARD ===
+Utilisateur,Matricule,Livre,Date retour prévue,Jours de retard

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bibliotheque.controller.GestionUtilisateursController"
+      spacing="10" style="-fx-padding: 15;">
+    
+    <Label text="Gestion des Utilisateurs" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    
+    <HBox spacing="10">
+        <VBox spacing="5" style="-fx-pref-width: 400;">
+            <Label text="Ajouter/Modifier un utilisateur" style="-fx-font-weight: bold;" />
+            
+            <GridPane hgap="10" vgap="10">
+                <Label text="Nom:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="champNom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                
+                <Label text="Prénom:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="champPrenom" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                
+                <Label text="Matricule:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="champMatricule" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                
+                <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <ComboBox fx:id="champType" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="200" />
+            </GridPane>
+            
+            <HBox spacing="10" style="-fx-padding: 10,0,0,0;">
+                <Button text="Ajouter" onAction="#ajouter" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+                <Button text="Modifier" onAction="#modifier" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+                <Button text="Supprimer" onAction="#supprimer" style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+                <Button text="Actualiser" onAction="#actualiser" />
+            </HBox>
+        </VBox>
+        
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <HBox spacing="10">
+                <Label text="Rechercher:" />
+                <TextField fx:id="champRecherche" prefWidth="200" />
+                <Button text="Rechercher" onAction="#rechercher" />
+            </HBox>
+            
+            <TableView fx:id="tableauUtilisateurs" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colonneId" text="ID" prefWidth="50" />
+                    <TableColumn fx:id="colonneNom" text="Nom" prefWidth="150" />
+                    <TableColumn fx:id="colonnePrenom" text="Prénom" prefWidth="150" />
+                    <TableColumn fx:id="colonneMatricule" text="Matricule" prefWidth="150" />
+                    <TableColumn fx:id="colonneType" text="Type" prefWidth="150" />
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
+

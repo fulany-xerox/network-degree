@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bibliotheque.controller.GestionLivresController"
+      spacing="10" style="-fx-padding: 15;">
+    
+    <Label text="Gestion des Livres" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    
+    <HBox spacing="10">
+        <VBox spacing="5" style="-fx-pref-width: 400;">
+            <Label text="Ajouter/Modifier un livre" style="-fx-font-weight: bold;" />
+            
+            <GridPane hgap="10" vgap="10">
+                <Label text="Titre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="champTitre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                
+                <Label text="Auteur:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="champAuteur" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                
+                <Label text="ISBN:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="champIsbn" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                
+                <Label text="Quantité:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Spinner fx:id="champQuantite" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="200" />
+            </GridPane>
+            
+            <HBox spacing="10" style="-fx-padding: 10,0,0,0;">
+                <Button text="Ajouter" onAction="#ajouter" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+                <Button text="Modifier" onAction="#modifier" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+                <Button text="Supprimer" onAction="#supprimer" style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+                <Button text="Disponibilité" onAction="#consulterDisponibilite" />
+                <Button text="Actualiser" onAction="#actualiser" />
+            </HBox>
+        </VBox>
+        
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <HBox spacing="10">
+                <Label text="Rechercher:" />
+                <TextField fx:id="champRecherche" prefWidth="200" />
+                <Button text="Rechercher" onAction="#rechercher" />
+            </HBox>
+            
+            <TableView fx:id="tableauLivres" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colonneId" text="ID" prefWidth="50" />
+                    <TableColumn fx:id="colonneTitre" text="Titre" prefWidth="250" />
+                    <TableColumn fx:id="colonneAuteur" text="Auteur" prefWidth="200" />
+                    <TableColumn fx:id="colonneIsbn" text="ISBN" prefWidth="150" />
+                    <TableColumn fx:id="colonneQuantiteTotale" text="Qté Totale" prefWidth="100" />
+                    <TableColumn fx:id="colonneQuantiteDisponible" text="Qté Disponible" prefWidth="120" />
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
+
