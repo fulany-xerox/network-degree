@@ -1,0 +1,5 @@
+quand on met deux fork combien de processus est créé
+
+
+
+l'outil qui permet de dessiner des graphe : dot
